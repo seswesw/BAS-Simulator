@@ -33,7 +33,7 @@
 ## Установка и запуск через Unity
 
 1. Установите Unity Hub и через **Installs** добавьте Unity Editor **6000.6.11f1**.
-2. Для клонирования приватного репозитория войдите в GitHub под аккаунтом с доступом к проекту. В PowerShell выполните следующие команды после публикации.
+2. Для клонирования приватного репозитория войдите в GitHub под аккаунтом с доступом к проекту. В PowerShell выполните команды ниже.
 
    ```powershell
    git clone https://github.com/seswesw/BAS-Simulator.git
@@ -46,6 +46,8 @@
 6. Нажмите **Play** и перейдите во вкладку **Game**. Для демонстрации подходит 1920 × 1080.
 
 ## Запуск готового приложения
+
+Откройте [релиз v0.1.0](https://github.com/seswesw/BAS-Simulator/releases/tag/v0.1.0) и скачайте [архив Windows x64](https://github.com/seswesw/BAS-Simulator/releases/download/v0.1.0/BAS-Simulator-v0.1.0-Windows-x64.zip). Для скачивания требуется доступ к приватному репозиторию.
 
 Распакуйте весь архив Windows x64 и запустите `Windows/BAS.exe`. Рядом должны находиться `BAS_Data`, `MonoBleedingEdge`, `D3D12`, библиотеки Unity и остальные файлы сборки. В рабочем проекте этот же файл расположен в `Builds/Windows/BAS.exe`. Готовая сборка распространяется отдельно от исходников.
 
