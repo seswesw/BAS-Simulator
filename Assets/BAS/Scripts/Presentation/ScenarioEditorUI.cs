@@ -12,7 +12,9 @@ using BAS.Mocks;
 namespace BAS.Presentation
 {
     [RequireComponent(typeof(UIDocument))]
-    public partial class ScenarioEditorUI : MonoBehaviour
+    public sealed class ScenarioEditorUI : ScenarioEditorView { }
+
+    public abstract partial class ScenarioEditorView : MonoBehaviour
     {
         public StyleSheet stylesheet;
         readonly string[] sections={"Общие параметры","Окружение","Беспилотные аппараты","Датчики","Маршрут","Алгоритмы","Критерии миссии"};
@@ -23,7 +25,7 @@ namespace BAS.Presentation
         int section;
         string message="";
         List<ValidationIssue> issues;
-        void OnEnable()
+        protected void OnEnable()
         {
             root=GetComponent<UIDocument>().rootVisualElement;
             root.Clear();
@@ -44,7 +46,7 @@ namespace BAS.Presentation
             root.RegisterCallback<GeometryChangedEvent>(Resize);
             Render(); Validate(false);
         }
-        void OnDisable() { root?.UnregisterCallback<GeometryChangedEvent>(Resize); }
+        protected void OnDisable() { root?.UnregisterCallback<GeometryChangedEvent>(Resize); }
         void Resize(GeometryChangedEvent e) => root.EnableInClassList("compact",e.newRect.width<850);
         static VisualElement Box(VisualElement parent,string style)
         { var element=new VisualElement(); if(style!="") element.AddToClassList(style); parent.Add(element); return element; }

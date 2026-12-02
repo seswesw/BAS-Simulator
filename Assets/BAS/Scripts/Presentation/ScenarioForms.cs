@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace BAS.Presentation
 {
-    public partial class ScenarioEditorUI
+    public abstract partial class ScenarioEditorView
     {
         void EnvironmentForm()
         {
