@@ -1,136 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="19" result="Passed" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:21Z" duration="0,2647132">
-  <test-suite type="TestSuite" id="1000" name="Редактор сценариев БАС" fullname="Редактор сценариев БАС" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:21Z" duration="0.264713" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="19" result="Passed" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0,2390899">
+  <test-suite type="TestSuite" id="1000" name="Редактор сценариев БАС" fullname="Редактор сценариев БАС" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.239090" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1021" name="BAS.EditTests.dll" fullname="Library/ScriptAssemblies/BAS.EditTests.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:21Z" duration="0.254298" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1021" name="BAS.EditTests.dll" fullname="Library/ScriptAssemblies/BAS.EditTests.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.228696" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="812" />
+        <property name="_PID" value="31616" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <test-suite type="TestSuite" id="1022" name="BAS" fullname="BAS" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:21Z" duration="0.253857" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1022" name="BAS" fullname="BAS" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.228277" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1023" name="Tests" fullname="BAS.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:21Z" duration="0.253604" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1023" name="Tests" fullname="BAS.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.228087" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestFixture" id="1001" name="ScenarioTests" fullname="BAS.Tests.ScenarioTests" classname="BAS.Tests.ScenarioTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:21Z" duration="0.252455" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1001" name="ScenarioTests" fullname="BAS.Tests.ScenarioTests" classname="BAS.Tests.ScenarioTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.226692" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1004" name="AddRemoveDrone" fullname="BAS.Tests.ScenarioTests.AddRemoveDrone" methodname="AddRemoveDrone" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="208236325" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:20Z" duration="0.026885" asserts="0">
+            <test-case id="1004" name="AddRemoveDrone" fullname="BAS.Tests.ScenarioTests.AddRemoveDrone" methodname="AddRemoveDrone" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1567829620" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.025300" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1005" name="AddRemovePoint" fullname="BAS.Tests.ScenarioTests.AddRemovePoint" methodname="AddRemovePoint" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="197169152" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:20Z" duration="0.001433" asserts="0">
+            <test-case id="1005" name="AddRemovePoint" fullname="BAS.Tests.ScenarioTests.AddRemovePoint" methodname="AddRemovePoint" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="703412290" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.001693" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1016" name="CorruptJson" fullname="BAS.Tests.ScenarioTests.CorruptJson" methodname="CorruptJson" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1545857992" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:20Z" duration="0.107145" asserts="0">
+            <test-case id="1016" name="CorruptJson" fullname="BAS.Tests.ScenarioTests.CorruptJson" methodname="CorruptJson" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1805067353" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.092625" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1007" name="DemoPasses" fullname="BAS.Tests.ScenarioTests.DemoPasses" methodname="DemoPasses" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="713871892" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:20Z" duration="0.004826" asserts="0">
+            <test-case id="1007" name="DemoPasses" fullname="BAS.Tests.ScenarioTests.DemoPasses" methodname="DemoPasses" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1213238545" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.004633" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1008" name="EmptyTitle" fullname="BAS.Tests.ScenarioTests.EmptyTitle" methodname="EmptyTitle" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1686108378" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:20Z" duration="0.002382" asserts="0">
+            <test-case id="1008" name="EmptyTitle" fullname="BAS.Tests.ScenarioTests.EmptyTitle" methodname="EmptyTitle" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1027632674" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.002075" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1015" name="FailedReplacementLeavesPreviousSave" fullname="BAS.Tests.ScenarioTests.FailedReplacementLeavesPreviousSave" methodname="FailedReplacementLeavesPreviousSave" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1498637836" result="Passed" start-time="2026-12-02 19:49:20Z" end-time="2026-12-02 19:49:21Z" duration="0.035680" asserts="0">
+            <test-case id="1015" name="FailedReplacementLeavesPreviousSave" fullname="BAS.Tests.ScenarioTests.FailedReplacementLeavesPreviousSave" methodname="FailedReplacementLeavesPreviousSave" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1989158635" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.030944" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1012" name="IdentityOrderAndNumbers" fullname="BAS.Tests.ScenarioTests.IdentityOrderAndNumbers" methodname="IdentityOrderAndNumbers" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="116110948" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.001774" asserts="0">
+            <test-case id="1012" name="IdentityOrderAndNumbers" fullname="BAS.Tests.ScenarioTests.IdentityOrderAndNumbers" methodname="IdentityOrderAndNumbers" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1639376941" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.001849" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1018" name="InvalidNotSent" fullname="BAS.Tests.ScenarioTests.InvalidNotSent" methodname="InvalidNotSent" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1351158706" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.003526" asserts="0">
+            <test-case id="1018" name="InvalidNotSent" fullname="BAS.Tests.ScenarioTests.InvalidNotSent" methodname="InvalidNotSent" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="799810852" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.003522" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1009" name="MissingFile" fullname="BAS.Tests.ScenarioTests.MissingFile" methodname="MissingFile" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1909444071" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.001580" asserts="0">
+            <test-case id="1009" name="MissingFile" fullname="BAS.Tests.ScenarioTests.MissingFile" methodname="MissingFile" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="2124053970" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.001033" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1017" name="MissingSave" fullname="BAS.Tests.ScenarioTests.MissingSave" methodname="MissingSave" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="271955941" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.001560" asserts="0">
+            <test-case id="1017" name="MissingSave" fullname="BAS.Tests.ScenarioTests.MissingSave" methodname="MissingSave" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="73201412" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.001697" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1010" name="NegativeMass" fullname="BAS.Tests.ScenarioTests.NegativeMass" methodname="NegativeMass" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1035089041" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.001159" asserts="0">
+            <test-case id="1010" name="NegativeMass" fullname="BAS.Tests.ScenarioTests.NegativeMass" methodname="NegativeMass" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1281343140" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.001311" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1002" name="NewScenario" fullname="BAS.Tests.ScenarioTests.NewScenario" methodname="NewScenario" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="433139823" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.001064" asserts="0">
+            <test-case id="1002" name="NewScenario" fullname="BAS.Tests.ScenarioTests.NewScenario" methodname="NewScenario" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1610938653" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.001363" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1020" name="RejectUnsafeFilename" fullname="BAS.Tests.ScenarioTests.RejectUnsafeFilename" methodname="RejectUnsafeFilename" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1108498766" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.001532" asserts="0">
+            <test-case id="1020" name="RejectUnsafeFilename" fullname="BAS.Tests.ScenarioTests.RejectUnsafeFilename" methodname="RejectUnsafeFilename" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="2114726139" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.001707" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1006" name="Reorder" fullname="BAS.Tests.ScenarioTests.Reorder" methodname="Reorder" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1972290427" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.003451" asserts="0">
+            <test-case id="1006" name="Reorder" fullname="BAS.Tests.ScenarioTests.Reorder" methodname="Reorder" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="686185528" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.003560" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1014" name="RoundTrip" fullname="BAS.Tests.ScenarioTests.RoundTrip" methodname="RoundTrip" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1183443541" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.017887" asserts="0">
+            <test-case id="1014" name="RoundTrip" fullname="BAS.Tests.ScenarioTests.RoundTrip" methodname="RoundTrip" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1167199413" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.016922" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1013" name="SaveAndReplace" fullname="BAS.Tests.ScenarioTests.SaveAndReplace" methodname="SaveAndReplace" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1265910839" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.019321" asserts="0">
+            <test-case id="1013" name="SaveAndReplace" fullname="BAS.Tests.ScenarioTests.SaveAndReplace" methodname="SaveAndReplace" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1777764069" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.015740" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1011" name="SpeedAndHeight" fullname="BAS.Tests.ScenarioTests.SpeedAndHeight" methodname="SpeedAndHeight" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1970443506" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.001273" asserts="0">
+            <test-case id="1011" name="SpeedAndHeight" fullname="BAS.Tests.ScenarioTests.SpeedAndHeight" methodname="SpeedAndHeight" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1017716761" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.001154" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1003" name="UniqueIds" fullname="BAS.Tests.ScenarioTests.UniqueIds" methodname="UniqueIds" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="2018968449" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.000953" asserts="0">
+            <test-case id="1003" name="UniqueIds" fullname="BAS.Tests.ScenarioTests.UniqueIds" methodname="UniqueIds" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1494292125" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.000958" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1019" name="ValidSent" fullname="BAS.Tests.ScenarioTests.ValidSent" methodname="ValidSent" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1100990049" result="Passed" start-time="2026-12-02 19:49:21Z" end-time="2026-12-02 19:49:21Z" duration="0.001065" asserts="0">
+            <test-case id="1019" name="ValidSent" fullname="BAS.Tests.ScenarioTests.ValidSent" methodname="ValidSent" classname="BAS.Tests.ScenarioTests" runstate="Runnable" seed="1602235232" result="Passed" start-time="2026-12-02 20:07:11Z" end-time="2026-12-02 20:07:11Z" duration="0.000921" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
-              <output><![CDATA[Saving results to: TestResults/EditMode.xml
+              <output><![CDATA[Saving results to: Logs\fresh-EditMode.xml
 ]]></output>
             </test-case>
           </test-suite>

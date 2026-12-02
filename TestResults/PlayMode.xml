@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-02 19:50:27Z" end-time="2026-12-02 19:50:28Z" duration="0,7154919">
-  <test-suite type="TestSuite" id="1007" name="Редактор сценариев БАС" fullname="Редактор сценариев БАС" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 19:50:27Z" end-time="2026-12-02 19:50:28Z" duration="0.715492" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-02 20:07:20Z" end-time="2026-12-02 20:07:21Z" duration="0,6872073">
+  <test-suite type="TestSuite" id="1007" name="Редактор сценариев БАС" fullname="Редактор сценариев БАС" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 20:07:20Z" end-time="2026-12-02 20:07:21Z" duration="0.687207" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="PlayMode" />
     </properties>
-    <test-suite type="Assembly" id="1003" name="BAS.PlayTests.dll" fullname="Library/ScriptAssemblies/BAS.PlayTests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 19:50:27Z" end-time="2026-12-02 19:50:28Z" duration="0.706161" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1003" name="BAS.PlayTests.dll" fullname="Library/ScriptAssemblies/BAS.PlayTests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 20:07:20Z" end-time="2026-12-02 20:07:21Z" duration="0.678088" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="25164" />
+        <property name="_PID" value="31788" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="PlayMode" />
         <property name="EditorOnly" value="False" />
       </properties>
-      <test-suite type="TestSuite" id="1004" name="BAS" fullname="BAS" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 19:50:27Z" end-time="2026-12-02 19:50:28Z" duration="0.705572" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1004" name="BAS" fullname="BAS" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 20:07:20Z" end-time="2026-12-02 20:07:21Z" duration="0.677581" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1005" name="Tests" fullname="BAS.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 19:50:27Z" end-time="2026-12-02 19:50:28Z" duration="0.705307" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1005" name="Tests" fullname="BAS.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 20:07:20Z" end-time="2026-12-02 20:07:21Z" duration="0.677318" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestFixture" id="1001" name="ScenarioSceneTests" fullname="BAS.Tests.ScenarioSceneTests" classname="BAS.Tests.ScenarioSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 19:50:27Z" end-time="2026-12-02 19:50:28Z" duration="0.704226" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1001" name="ScenarioSceneTests" fullname="BAS.Tests.ScenarioSceneTests" classname="BAS.Tests.ScenarioSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-02 20:07:20Z" end-time="2026-12-02 20:07:21Z" duration="0.676325" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1002" name="EditValidateAndProtectUnsavedChanges" fullname="BAS.Tests.ScenarioSceneTests.EditValidateAndProtectUnsavedChanges" methodname="EditValidateAndProtectUnsavedChanges" classname="BAS.Tests.ScenarioSceneTests" runstate="Runnable" seed="1566000378" result="Passed" start-time="2026-12-02 19:50:27Z" end-time="2026-12-02 19:50:28Z" duration="0.692376" asserts="0">
+            <test-case id="1002" name="EditValidateAndProtectUnsavedChanges" fullname="BAS.Tests.ScenarioSceneTests.EditValidateAndProtectUnsavedChanges" methodname="EditValidateAndProtectUnsavedChanges" classname="BAS.Tests.ScenarioSceneTests" runstate="Runnable" seed="812471382" result="Passed" start-time="2026-12-02 20:07:20Z" end-time="2026-12-02 20:07:21Z" duration="0.664201" asserts="0">
               <properties>
                 <property name="_JOINTYPE" value="UnityCombinatorial" />
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
-              <output><![CDATA[Saving results to: TestResults/PlayMode.xml
+              <output><![CDATA[Saving results to: Logs\fresh-PlayMode.xml
 ]]></output>
             </test-case>
           </test-suite>
