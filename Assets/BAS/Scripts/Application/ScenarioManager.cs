@@ -23,7 +23,13 @@ namespace BAS.Application
         public List<ValidationIssue> Prepare()
         {
             var issues=Check();
-            if (!issues.Exists(i=>i.severity==Severity.Error)) engine.Prepare(Current);
+            if (issues.Exists(i=>i.severity==Severity.Error)) return issues;
+            if (engine is ISimulationControl control)
+            {
+                var result = control.TryPrepare(Current);
+                if (!result.Success) issues.Add(new ValidationIssue("Симуляция", result.Message));
+            }
+            else engine.Prepare(Current);
             return issues;
         }
     }

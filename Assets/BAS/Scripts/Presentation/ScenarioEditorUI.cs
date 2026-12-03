@@ -7,7 +7,6 @@ using UnityEngine.UIElements;
 using BAS.Application;
 using BAS.Domain;
 using BAS.Infrastructure;
-using BAS.Mocks;
 
 namespace BAS.Presentation
 {
@@ -17,7 +16,11 @@ namespace BAS.Presentation
     public abstract partial class ScenarioEditorView : MonoBehaviour
     {
         public StyleSheet stylesheet;
-        readonly string[] sections={"Общие параметры","Окружение","Беспилотные аппараты","Датчики","Маршрут","Алгоритмы","Критерии миссии"};
+        readonly string[] sections={"Общие параметры","Окружение","Беспилотные аппараты","Датчики","Маршрут","Алгоритмы","Критерии миссии","Симуляция"};
+        SimulationRunner runner;
+        SimulationPanel panel;
+        Button prepareButton;
+        const int SimulationSection = 7;
         ScenarioManager manager;
         ScenarioStorage storage;
         Scenario S => manager.Current;
@@ -32,7 +35,9 @@ namespace BAS.Presentation
             if (stylesheet!=null && !root.styleSheets.Contains(stylesheet)) root.styleSheets.Add(stylesheet);
             storage=new ScenarioStorage(Path.Combine(UnityEngine.Application.persistentDataPath,"Scenarios"),
                 Path.Combine(UnityEngine.Application.streamingAssetsPath,"Demo"));
-            manager=new ScenarioManager(storage,new ScenarioValidator(storage.Available),new SimulationEngine(),DemoScenario.Create(ScenarioStorage.DemoFile));
+            runner = GetComponent<SimulationRunner>() ?? gameObject.AddComponent<SimulationRunner>();
+            runner.Initialize(new ScenarioValidator(storage.Available));
+            manager = DemoManager();
             root.AddToClassList("workspace");
             page=Box(root,""); page.style.flexGrow=1;
             var bar=Box(page,"toolbar"); Label(bar,"Подготовка сценария","title");
@@ -40,13 +45,40 @@ namespace BAS.Presentation
             Button(bar,"Загрузить",LoadDialog);
             Button(bar,"Сохранить",()=>{ manager.Save(); Message("Сценарий сохранён."); });
             Button(bar,"Проверить",()=>Validate(false));
-            Button(bar,"Подготовить сценарий",()=>Validate(true)).AddToClassList("primary");
+            prepareButton = Button(bar,"Подготовить сценарий",()=>Validate(true));
+            prepareButton.AddToClassList("primary");
             var columns=Box(page,"columns"); nav=Box(columns,"nav");
             form=Scroll(columns,"form"); status=Scroll(columns,"inspector");
             root.RegisterCallback<GeometryChangedEvent>(Resize);
+            runner.Engine.StateChanged += OnSimulationChange;
+            section=0;
             Render(); Validate(false);
         }
-        protected void OnDisable() { root?.UnregisterCallback<GeometryChangedEvent>(Resize); }
+        ScenarioManager DemoManager() => new ScenarioManager(storage, new ScenarioValidator(storage.Available),
+            runner.Engine, DemoScenario.Create(ScenarioStorage.DemoFile));
+        protected void OnDisable()
+        {
+            root?.UnregisterCallback<GeometryChangedEvent>(Resize);
+            panel?.Dispose();
+            panel = null;
+            if (runner != null && runner.Engine != null)
+            {
+                runner.Engine.StateChanged -= OnSimulationChange;
+                runner.Shutdown();
+            }
+        }
+        void OnSimulationChange(SimulationState state)
+        {
+            prepareButton.SetEnabled(!runner.Engine.Active);
+            Status();
+        }
+        void Navigate(int index)
+        {
+            if (section == SimulationSection && index != SimulationSection && runner.Engine.State == SimulationState.Running)
+                runner.Engine.Pause();
+            section = index;
+            Render();
+        }
         void Resize(GeometryChangedEvent e) => root.EnableInClassList("compact",e.newRect.width<850);
         static VisualElement Box(VisualElement parent,string style)
         { var element=new VisualElement(); if(style!="") element.AddToClassList(style); parent.Add(element); return element; }
@@ -61,7 +93,7 @@ namespace BAS.Presentation
         }
         void Message(string value) { message=value; Status(); }
         void Changed() { manager.Change(); issues=null; Message("Есть несохранённые изменения."); }
-        void ResetView() { section=0; issues=null; message=""; Render(); }
+        void ResetView() { issues=null; message=""; Navigate(0); }
         void Validate(bool prepare)
         {
             issues=prepare ? manager.Prepare() : manager.Check();
@@ -74,15 +106,25 @@ namespace BAS.Presentation
             Label(status,$"Аппаратов: {S.drones.Count}   •   Точек: {S.route.Count}","note");
             Label(status,manager.Dirty ? "Изменения не сохранены" : "Изменений нет","note");
             Label(status,message,"note");
+            if (runner.Engine.Session != null)
+            {
+                Label(status, "Сессия · " + runner.Engine.Session.Name, "heading");
+                Label(status, SimulationPanel.StateName(runner.Engine.State), "note");
+                if (runner.Engine.Session.Error != null) Label(status, runner.Engine.Session.Error, "error");
+                if (runner.Engine.Active) Label(status, "Перед новой подготовкой остановите испытание.", "note");
+                if (section != SimulationSection) Button(status, "К управлению", () => Navigate(SimulationSection));
+            }
             if (issues!=null) foreach(var i in issues) Label(status,$"{i.field} — {i.message}","error");
         }
         void Render()
         {
+            panel?.Dispose();
+            panel = null;
             nav.Clear(); form.Clear();
             for(int i=0;i<sections.Length;i++)
             {
                 int index=i;
-                var button=Button(nav,sections[i],()=>{section=index; Render();});
+                var button=Button(nav,sections[i],()=>Navigate(index));
                 button.EnableInClassList("selected",section==i);
             }
             Label(form,sections[section],"heading");
@@ -99,6 +141,9 @@ namespace BAS.Presentation
                 case 4: Route(); break;
                 case 5: Algorithms(); break;
                 case 6: Criteria(); break;
+                case SimulationSection:
+                    panel = new SimulationPanel(form, runner.Engine, () => Navigate(0));
+                    break;
             }
             Status();
         }
@@ -122,7 +167,7 @@ namespace BAS.Presentation
         {
             Dialog("Загрузка сценария",body=>{
                 Button(body,"Тестовая миссия · пример",()=>Confirm(()=>{
-                    manager=new ScenarioManager(storage,new ScenarioValidator(storage.Available),new SimulationEngine(),DemoScenario.Create(ScenarioStorage.DemoFile)); ResetView();
+                    manager=DemoManager(); ResetView();
                 }));
                 foreach(string id in storage.SavedIds())
                 {

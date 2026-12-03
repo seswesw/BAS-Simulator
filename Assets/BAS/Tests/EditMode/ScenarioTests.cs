@@ -20,7 +20,7 @@ namespace BAS.Tests
         {
             root=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(root);
-            storage=new ScenarioStorage(root,Path.Combine(UnityEngine.Application.streamingAssetsPath,"Demo"));
+            storage=new ScenarioStorage(root,Path.GetFullPath("Assets/StreamingAssets/Demo"));
             s=DemoScenario.Create(ScenarioStorage.DemoFile);
             spy=new Spy(); manager=new ScenarioManager(storage,new ScenarioValidator(storage.Available),spy,s);
         }

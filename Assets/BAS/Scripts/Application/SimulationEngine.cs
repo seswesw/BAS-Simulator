@@ -1,0 +1,226 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using BAS.Domain;
+using static BAS.Domain.SimulationState;
+
+namespace BAS.Application
+{
+    public readonly struct CommandResult
+    {
+        public bool Success { get; }
+        public string Message { get; }
+        internal CommandResult(bool success, string message)
+        {
+            Success = success;
+            Message = message;
+        }
+    }
+
+    public interface ISimulationControl : ISimulationEngine
+    {
+        CommandResult TryPrepare(Scenario scenario);
+        CommandResult Start();
+        CommandResult Pause();
+        CommandResult Resume();
+        CommandResult Stop();
+        CommandResult Reset();
+        CommandResult Restart();
+        CommandResult Step();
+        CommandResult SetSpeed(double value);
+    }
+
+    public interface IPhysicsEngine : IDisposable
+    {
+        void Initialize(Scenario configuration, IReadOnlyList<DroneRuntimeState> drones);
+        void Step(double seconds);
+        void Reset();
+    }
+
+    public sealed class SimulationEngine : ISimulationControl, IDisposable
+    {
+        public const int FrameBudget = 64;
+        public static readonly IReadOnlyList<double> Speeds = Array.AsReadOnly(new[] { .25, .5, 1, 2, 4 });
+        readonly ScenarioValidator validator;
+        readonly Func<IPhysicsEngine> createPhysics;
+        readonly SimulationClock clock = new SimulationClock();
+        IPhysicsEngine physics;
+        bool disposed, behind, ticking;
+        public SimulationSession Session { get; private set; }
+        public SimulationState State => Session?.State ?? Idle;
+        public bool Active => State == Running || State == Paused;
+        public bool CanReset => !disposed && (State == Ready || State == Stopped || State == Faulted);
+        public bool CanRestart => !disposed && (State == Ready || State == Stopped || Active);
+        public SimulationEventLog Log { get; } = new SimulationEventLog();
+        public event Action<SimulationState> StateChanged;
+        public event Action<SimulationSession> BeforeStep;
+        public event Action<SimulationSession> AfterStep;
+
+        public SimulationEngine(ScenarioValidator validator, Func<IPhysicsEngine> createPhysics)
+        {
+            this.validator = validator ?? throw new ArgumentNullException(nameof(validator));
+            this.createPhysics = createPhysics ?? throw new ArgumentNullException(nameof(createPhysics));
+        }
+
+        void ISimulationEngine.Prepare(Scenario scenario) => TryPrepare(scenario);
+        public CommandResult Prepare(Scenario scenario) => TryPrepare(scenario);
+
+        void Record(string kind, string message, EventLevel level = EventLevel.Info) =>
+            Log.Add(new SimulationEvent(Session, kind, level, message));
+
+        CommandResult Reject(string message = "Команда недоступна в текущем состоянии.")
+        {
+            Record("Rejected", message, EventLevel.Warning);
+            return new CommandResult(false, message);
+        }
+
+        CommandResult Transition(SimulationState state, DroneStatus status, string kind, string message)
+        {
+            Session.State = state;
+            foreach (var drone in Session.Drones) drone.Status = status;
+            Record(kind, message, state == Faulted ? EventLevel.Error : EventLevel.Info);
+            if (StateChanged != null)
+                foreach (Action<SimulationState> listener in StateChanged.GetInvocationList())
+                    try { listener(state); }
+                    catch (Exception ex) { Record("Observer", ex.Message, EventLevel.Error); }
+            return new CommandResult(state != Faulted, message);
+        }
+
+        CommandResult Fail(Exception ex)
+        {
+            if (Session == null)
+            {
+                Record("Initialization", ex.Message, EventLevel.Error);
+                return new CommandResult(false, ex.Message);
+            }
+            Session.Error = ex.Message;
+            Session.StoppedUtc = DateTime.UtcNow;
+            Session.Reason = StopReason.Fault;
+            return Transition(Faulted, DroneStatus.Faulted, "Fault", "Ошибка ядра: " + ex.Message);
+        }
+
+        public CommandResult TryPrepare(Scenario scenario)
+        {
+            if (disposed || ticking) return Reject();
+            if (Active) return Reject("Сначала остановите текущее испытание.");
+            return Initialize(scenario, "Prepare", 1);
+        }
+
+        CommandResult Initialize(Scenario scenario, string operation, double speed)
+        {
+            try
+            {
+                if (operation != "Prepare") scenario = Session.Snapshot();
+                var error = validator.Check(scenario).Find(i => i.severity == Severity.Error);
+                if (error != null) return Reject(error.field + " — " + error.message);
+                var next = new SimulationSession(scenario, speed);
+                if (Active) Finish(StopReason.Restart);
+                Release();
+                Session = next;
+                clock.Reset();
+                behind = false;
+                Record("Scenario", "Получен сценарий «" + next.Name + "».");
+                Record("Session", "Создана сессия " + next.RunId.ToString("N"));
+                physics = createPhysics() ?? throw new InvalidOperationException("Физический модуль недоступен.");
+                physics.Initialize(next.Snapshot(), next.Drones);
+                Record("Drones", "Инициализировано БАС: " + next.Drones.Count);
+                var ready = Transition(Ready, DroneStatus.Initialized, operation,
+                    operation == "Reset" ? "Сброс выполнен." : operation == "Restart" ? "Перезапуск." : "Сценарий готов.");
+                return operation == "Restart" ? Start() : ready;
+            }
+            catch (Exception ex) { return Fail(ex); }
+        }
+
+        public CommandResult Reset() => CanReset && !ticking ? Initialize(null, "Reset", Session.Speed) : Reject();
+        public CommandResult Restart() => CanRestart && !ticking ? Initialize(null, "Restart", Session.Speed) : Reject();
+
+        public CommandResult Start()
+        {
+            if (disposed || State != Ready) return Reject();
+            Session.StartedUtc = DateTime.UtcNow;
+            return Transition(Running, DroneStatus.Active, "Start", "Испытание запущено.");
+        }
+
+        public CommandResult Pause() => !disposed && !ticking && State == Running
+            ? Transition(Paused, DroneStatus.Paused, "Pause", "Пауза.") : Reject();
+        public CommandResult Resume() => !disposed && !ticking && State == Paused
+            ? Transition(Running, DroneStatus.Active, "Resume", "Выполнение продолжено.") : Reject();
+        public CommandResult Stop() => !disposed && !ticking && Active ? Finish(StopReason.User) : Reject();
+
+        CommandResult Finish(StopReason reason)
+        {
+            Session.StoppedUtc = DateTime.UtcNow;
+            Session.Reason = reason;
+            return Transition(Stopped, DroneStatus.Stopped, "Stop", reason == StopReason.TimeLimitReached
+                ? "Достигнут предел времени испытания." : "Испытание остановлено.");
+        }
+
+        public CommandResult SetSpeed(double value)
+        {
+            if (disposed || !(Active || State == Ready)) return Reject();
+            if (!Speeds.Contains(value))
+                return Reject("Недопустимая скорость.");
+            Session.Speed = value;
+            string message = $"Скорость {value}×.";
+            Record("Speed", message);
+            return new CommandResult(true, message);
+        }
+
+        public CommandResult Step() => !disposed && !ticking && State == Paused ? Tick(true) : Reject();
+
+        CommandResult Tick(bool manual)
+        {
+            ticking = true;
+            try
+            {
+                BeforeStep?.Invoke(Session);
+                if (disposed) return Reject();
+                physics.Step(clock.Interval);
+                clock.Commit(manual);
+                Session.Steps = clock.Steps;
+                Session.Seconds = clock.Seconds;
+                AfterStep?.Invoke(Session);
+                if (!disposed && Session.Seconds >= Session.Duration) return Finish(StopReason.TimeLimitReached);
+                return new CommandResult(true, "");
+            }
+            catch (Exception ex) { return Fail(ex); }
+            finally { ticking = false; }
+        }
+
+        public CommandResult Advance(double elapsed)
+        {
+            if (disposed || ticking || State != Running) return Reject();
+            if (!clock.Accumulate(elapsed * Session.Speed)) return Reject("Некорректный интервал времени.");
+            for (int i = 0; i < FrameBudget && clock.Due; i++)
+            {
+                var result = Tick(false);
+                if (!result.Success || State != Running) return result;
+            }
+            if (clock.Due && !behind)
+                Record("Backlog", "Превышен бюджет кадра. Остаток времени перенесён.", EventLevel.Warning);
+            behind = clock.Due;
+            return new CommandResult(true, "");
+        }
+
+        void Release()
+        {
+            var previous = physics;
+            physics = null;
+            if (previous == null) return;
+            try { previous.Reset(); }
+            finally { previous.Dispose(); }
+        }
+
+        public void Dispose()
+        {
+            if (disposed) return;
+            disposed = true;
+            if (Active) Finish(StopReason.Disposed);
+            try { Release(); }
+            catch (Exception ex) { Fail(ex); }
+            StateChanged = null;
+            BeforeStep = null;
+            AfterStep = null;
+        }
+    }
+}
