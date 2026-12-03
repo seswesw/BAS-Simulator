@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 20:04:08Z" end-time="2026-12-03 20:04:09Z" duration="0,9273877">
+  <test-suite type="TestSuite" id="1009" name="Редактор сценариев БАС" fullname="Редактор сценариев БАС" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 20:04:08Z" end-time="2026-12-03 20:04:09Z" duration="0.927388" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1005" name="BAS.PlayTests.dll" fullname="Library/ScriptAssemblies/BAS.PlayTests.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 20:04:08Z" end-time="2026-12-03 20:04:09Z" duration="0.919697" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="35376" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1006" name="BAS" fullname="BAS" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 20:04:08Z" end-time="2026-12-03 20:04:09Z" duration="0.919352" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1007" name="Tests" fullname="BAS.Tests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 20:04:08Z" end-time="2026-12-03 20:04:09Z" duration="0.919155" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="ScenarioSceneTests" fullname="BAS.Tests.ScenarioSceneTests" classname="BAS.Tests.ScenarioSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 20:04:08Z" end-time="2026-12-03 20:04:09Z" duration="0.660009" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="EditValidateAndProtectUnsavedChanges" fullname="BAS.Tests.ScenarioSceneTests.EditValidateAndProtectUnsavedChanges" methodname="EditValidateAndProtectUnsavedChanges" classname="BAS.Tests.ScenarioSceneTests" runstate="Runnable" seed="776611149" result="Passed" start-time="2026-12-03 20:04:08Z" end-time="2026-12-03 20:04:09Z" duration="0.650289" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1003" name="SimulationPanelTests" fullname="BAS.Tests.SimulationPanelTests" classname="BAS.Tests.SimulationPanelTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 20:04:09Z" end-time="2026-12-03 20:04:09Z" duration="0.258191" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="ControlsAndLifecycle" fullname="BAS.Tests.SimulationPanelTests.ControlsAndLifecycle" methodname="ControlsAndLifecycle" classname="BAS.Tests.SimulationPanelTests" runstate="Runnable" seed="1435564425" result="Passed" start-time="2026-12-03 20:04:09Z" end-time="2026-12-03 20:04:09Z" duration="0.065487" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: Logs\v020-PlayMode-final.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -92,7 +92,7 @@
 
 ## Тестирование
 
-Результаты v0.2.0 и ограничения проверки приведены в [отчёте Simulation Core](IMPLEMENTATION_STATUS_v0.2.0.md). Предыдущая версия описана в [историческом отчёте A1](IMPLEMENTATION_STATUS_A1.md).
+В Unity прошли [71 тест Edit Mode](TestResults/v0.2.0-EditMode.xml) и [2 теста Play Mode](TestResults/v0.2.0-PlayMode.xml). Подробности сборки Windows x64 и проверки приведены в [отчёте Simulation Core](IMPLEMENTATION_STATUS_v0.2.0.md). Предыдущая версия описана в [историческом отчёте A1](IMPLEMENTATION_STATUS_A1.md).
 Откройте **Window → General → Test Runner**, выберите **EditMode → Run All**, затем **PlayMode → Run All**. Для запуска из PowerShell закройте открытый экземпляр проекта и выполните команды из его корня.
 
 ```powershell
