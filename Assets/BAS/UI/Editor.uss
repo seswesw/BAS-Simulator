@@ -50,3 +50,7 @@
 .game-pad:hover { background-color: #345262; }
 .game-pad.held { background-color: #50D8C5; color: #11171D; }
 .preview { height: 165px; flex-shrink: 0; background-color: #11171D; overflow: hidden; }
+
+.sensor-section { margin-top: 10px; margin-bottom: 10px; flex-shrink: 0; }
+.sensor-section .card { background-color: #11171D; border-left-color: #50D8C5; }
+.sensor-reading { color: #D9E6EE; white-space: normal; font-size: 15px; }

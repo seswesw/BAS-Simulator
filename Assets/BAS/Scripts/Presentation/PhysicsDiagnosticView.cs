@@ -17,6 +17,7 @@ namespace BAS.Presentation
         long lastStep = -1;
         int selected;
         readonly ManualControlPanel controls;
+        readonly SensorDiagnosticPanel sensors;
         readonly DiagnosticPreview preview;
         public void Dispose() { controls.Dispose(); preview.Unbind(); }
 
@@ -44,6 +45,7 @@ namespace BAS.Presentation
                 Refresh(engine.Session);
             });
             controls = new ManualControlPanel(host, engine);
+            sensors = new SensorDiagnosticPanel(host);
             preview = new DiagnosticPreview();
             var show = new Toggle("Диагностика 3D") { value = true };
             inspector.Add(show);
@@ -74,6 +76,7 @@ namespace BAS.Presentation
         public void Refresh(SimulationSession session)
         {
             controls.Refresh();
+            sensors.Refresh(engine);
             bool ready = session != null && session.PhysicsReady && session.State != SimulationState.Faulted;
             module.text = "Физический модуль: Unity Physics · " +
                 (session == null ? "ожидание подготовки" : ready ? "готов" : "недоступен");

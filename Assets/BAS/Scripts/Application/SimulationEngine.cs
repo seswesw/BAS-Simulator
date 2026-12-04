@@ -88,6 +88,8 @@ namespace BAS.Application
         readonly Func<Scenario, string> validatePlacement;
         readonly SimulationClock clock = new SimulationClock();
         IPhysicsEngine physics;
+        SensorSystem sensors;
+        public IReadOnlyList<SensorReading> Readings => sensors?.Readings ?? Array.Empty<SensorReading>();
         bool disposed, behind, ticking;
         public SimulationSession Session { get; private set; }
         public SimulationState State => Session?.State ?? Idle;
@@ -124,6 +126,7 @@ namespace BAS.Application
         CommandResult Transition(SimulationState state, DroneStatus status, string kind, string message)
         {
             ClearInput();
+            if (state == Faulted || state == Stopped) sensors?.Close();
             Session.State = state;
             foreach (var drone in Session.Drones) drone.Status = status;
             Record(kind, message, state == Faulted ? EventLevel.Error : EventLevel.Info);
@@ -168,6 +171,7 @@ namespace BAS.Application
                 if (Active) Finish(StopReason.Restart);
                 Release();
                 Session = next;
+                sensors = new SensorSystem(next, clock.Interval, message => Record("Sensor", message, EventLevel.Warning));
                 SelectedId = next.Drones.FirstOrDefault()?.Id;
                 clock.Reset();
                 behind = false;
@@ -271,6 +275,7 @@ namespace BAS.Application
                     var contacts = diagnostics.ContactBeginnings;
                     for (int i = 0; i < contacts.Count; i++) Record("Contact", contacts[i]);
                 }
+                sensors.Publish(Session);
                 AfterStep?.Invoke(Session);
                 if (!disposed && Session.Seconds >= Session.Duration) return Finish(StopReason.TimeLimitReached);
                 return new CommandResult(true, "");
@@ -296,6 +301,7 @@ namespace BAS.Application
 
         void Release()
         {
+            sensors?.Close();
             var previous = physics;
             physics = null;
             if (previous == null) return;

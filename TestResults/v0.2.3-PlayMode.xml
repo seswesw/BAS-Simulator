@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="28" result="Passed" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:41Z" duration="1,1577974">
+  <test-suite type="TestSuite" id="1041" name="Редактор сценариев БАС" fullname="Редактор сценариев БАС" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:41Z" duration="1.157797" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1037" name="BAS.PlayTests.dll" fullname="Library/ScriptAssemblies/BAS.PlayTests.dll" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:41Z" duration="1.149590" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26596" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1038" name="BAS" fullname="BAS" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:41Z" duration="1.149183" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1039" name="Tests" fullname="BAS.Tests" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:41Z" duration="1.148926" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="ManualControlIntegrationTests" fullname="BAS.Tests.ManualControlIntegrationTests" classname="BAS.Tests.ManualControlIntegrationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:41Z" duration="0.663689" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1006" name="FocusLoss" fullname="BAS.Tests.ManualControlIntegrationTests.FocusLoss" methodname="FocusLoss" classname="BAS.Tests.ManualControlIntegrationTests" runstate="Runnable" seed="1431472345" result="Passed" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:40Z" duration="0.121549" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="LimitAndNewWorld" fullname="BAS.Tests.ManualControlIntegrationTests.LimitAndNewWorld" methodname="LimitAndNewWorld" classname="BAS.Tests.ManualControlIntegrationTests" runstate="Runnable" seed="2070501147" result="Passed" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:40Z" duration="0.004645" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="PreviewHasNoPhysics" fullname="BAS.Tests.ManualControlIntegrationTests.PreviewHasNoPhysics" methodname="PreviewHasNoPhysics" classname="BAS.Tests.ManualControlIntegrationTests" runstate="Runnable" seed="1332803728" result="Passed" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:40Z" duration="0.109557" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="ScreenButtonAndCapture" fullname="BAS.Tests.ManualControlIntegrationTests.ScreenButtonAndCapture" methodname="ScreenButtonAndCapture" classname="BAS.Tests.ManualControlIntegrationTests" runstate="Runnable" seed="1698825912" result="Passed" start-time="2026-12-04 21:14:40Z" end-time="2026-12-04 21:14:41Z" duration="0.408617" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="SelectedBodyOnly" fullname="BAS.Tests.ManualControlIntegrationTests.SelectedBodyOnly" methodname="SelectedBodyOnly" classname="BAS.Tests.ManualControlIntegrationTests" runstate="Runnable" seed="1810408752" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.007981" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1007" name="ManualNavigationTests" fullname="BAS.Tests.ManualNavigationTests" classname="BAS.Tests.ManualNavigationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.151726" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="MouseAndEditingRemainAvailable" fullname="BAS.Tests.ManualNavigationTests.MouseAndEditingRemainAvailable" methodname="MouseAndEditingRemainAvailable" classname="BAS.Tests.ManualNavigationTests" runstate="Runnable" seed="423182037" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.087864" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="MovementCannotScrollOrMoveFocus" fullname="BAS.Tests.ManualNavigationTests.MovementCannotScrollOrMoveFocus" methodname="MovementCannotScrollOrMoveFocus" classname="BAS.Tests.ManualNavigationTests" runstate="Runnable" seed="345825213" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.031829" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Manual navigation: focus=Button  (x:3.60, y:3.60, width:288.00, height:39.60) world rect: (x:21.60, y:21.60, width:288.00, height:39.60), scroll=0->0, moves=0
+]]></output>
+            </test-case>
+            <test-case id="1010" name="OtherKeysPauseProfileAndDisposalPassThrough" fullname="BAS.Tests.ManualNavigationTests.OtherKeysPauseProfileAndDisposalPassThrough" methodname="OtherKeysPauseProfileAndDisposalPassThrough" classname="BAS.Tests.ManualNavigationTests" runstate="Runnable" seed="629028325" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.031214" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1011" name="ScenarioSceneTests" fullname="BAS.Tests.ScenarioSceneTests" classname="BAS.Tests.ScenarioSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.085333" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1012" name="EditValidateAndProtectUnsavedChanges" fullname="BAS.Tests.ScenarioSceneTests.EditValidateAndProtectUnsavedChanges" methodname="EditValidateAndProtectUnsavedChanges" classname="BAS.Tests.ScenarioSceneTests" runstate="Runnable" seed="871010363" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.084371" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1013" name="SensorIntegrationTests" fullname="BAS.Tests.SensorIntegrationTests" classname="BAS.Tests.SensorIntegrationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.031565" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1017" name="PanelSelection" fullname="BAS.Tests.SensorIntegrationTests.PanelSelection" classname="BAS.Tests.SensorIntegrationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.019392" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1015" name="PanelSelection(True)" fullname="BAS.Tests.SensorIntegrationTests.PanelSelection(True)" methodname="PanelSelection" classname="BAS.Tests.SensorIntegrationTests" runstate="Runnable" seed="173889773" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.014031" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[No Theme Style Sheet set to PanelSettings , UI will not render properly
+]]></output>
+              </test-case>
+              <test-case id="1016" name="PanelSelection(False)" fullname="BAS.Tests.SensorIntegrationTests.PanelSelection(False)" methodname="PanelSelection" classname="BAS.Tests.SensorIntegrationTests" runstate="Runnable" seed="1265073520" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.004303" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[No Theme Style Sheet set to PanelSettings , UI will not render properly
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1014" name="PublishedPhysicsAndLifecycle" fullname="BAS.Tests.SensorIntegrationTests.PublishedPhysicsAndLifecycle" methodname="PublishedPhysicsAndLifecycle" classname="BAS.Tests.SensorIntegrationTests" runstate="Runnable" seed="712857872" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.006766" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1018" name="SimulationPanelTests" fullname="BAS.Tests.SimulationPanelTests" classname="BAS.Tests.SimulationPanelTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.056316" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1019" name="ControlsAndLifecycle" fullname="BAS.Tests.SimulationPanelTests.ControlsAndLifecycle" methodname="ControlsAndLifecycle" classname="BAS.Tests.SimulationPanelTests" runstate="Runnable" seed="1698177827" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.055636" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1020" name="UnityPhysicsTests" fullname="BAS.Tests.UnityPhysicsTests" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.158927" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="FloorContactAndStop" fullname="BAS.Tests.UnityPhysicsTests.FloorContactAndStop" methodname="FloorContactAndStop" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="2120057528" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.020818" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1031" name="FramePartitionAndSpeed" fullname="BAS.Tests.UnityPhysicsTests.FramePartitionAndSpeed" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.021301" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1026" name="FramePartitionAndSpeed(0.25d,2)" fullname="BAS.Tests.UnityPhysicsTests.FramePartitionAndSpeed(0.25d,2)" methodname="FramePartitionAndSpeed" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="717704063" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.003054" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="FramePartitionAndSpeed(0.5d,4)" fullname="BAS.Tests.UnityPhysicsTests.FramePartitionAndSpeed(0.5d,4)" methodname="FramePartitionAndSpeed" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="393846506" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.002890" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="FramePartitionAndSpeed(1,8)" fullname="BAS.Tests.UnityPhysicsTests.FramePartitionAndSpeed(1,8)" methodname="FramePartitionAndSpeed" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="2013620798" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.003162" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="FramePartitionAndSpeed(2,16)" fullname="BAS.Tests.UnityPhysicsTests.FramePartitionAndSpeed(2,16)" methodname="FramePartitionAndSpeed" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="1308594671" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.003570" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1030" name="FramePartitionAndSpeed(4,32)" fullname="BAS.Tests.UnityPhysicsTests.FramePartitionAndSpeed(4,32)" methodname="FramePartitionAndSpeed" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="1819465460" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.007766" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1034" name="InvalidPlacementAndPartialInitialization" fullname="BAS.Tests.UnityPhysicsTests.InvalidPlacementAndPartialInitialization" methodname="InvalidPlacementAndPartialInitialization" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="212046123" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.004079" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="IsolatedReadyAndPause" fullname="BAS.Tests.UnityPhysicsTests.IsolatedReadyAndPause" methodname="IsolatedReadyAndPause" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="1267848046" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.036471" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="LegacyGroundStartAndContactTimestamp" fullname="BAS.Tests.UnityPhysicsTests.LegacyGroundStartAndContactTimestamp" methodname="LegacyGroundStartAndContactTimestamp" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="463055200" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.008439" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="LostBodyFaultsAndRecovers" fullname="BAS.Tests.UnityPhysicsTests.LostBodyFaultsAndRecovers" methodname="LostBodyFaultsAndRecovers" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="821224166" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.005326" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="ProfilesAndObservation" fullname="BAS.Tests.UnityPhysicsTests.ProfilesAndObservation" methodname="ProfilesAndObservation" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="58790709" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.003028" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="ReplacementAndDispose" fullname="BAS.Tests.UnityPhysicsTests.ReplacementAndDispose" methodname="ReplacementAndDispose" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="593868417" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.012557" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="RuntimePanelUsesSolver" fullname="BAS.Tests.UnityPhysicsTests.RuntimePanelUsesSolver" methodname="RuntimePanelUsesSolver" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="861218456" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.029471" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="TimeLimitAndBacklog" fullname="BAS.Tests.UnityPhysicsTests.TimeLimitAndBacklog" methodname="TimeLimitAndBacklog" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="1049553303" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.005612" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="TwoBodiesOneContactPair" fullname="BAS.Tests.UnityPhysicsTests.TwoBodiesOneContactPair" methodname="TwoBodiesOneContactPair" classname="BAS.Tests.UnityPhysicsTests" runstate="Runnable" seed="968712310" result="Passed" start-time="2026-12-04 21:14:41Z" end-time="2026-12-04 21:14:41Z" duration="0.009643" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: Logs/v023-PlayMode-b.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
