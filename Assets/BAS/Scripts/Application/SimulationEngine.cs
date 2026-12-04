@@ -37,6 +37,11 @@ namespace BAS.Application
         void Reset();
     }
 
+    public interface IVirtualPhysics
+    {
+        void SetCommand(VirtualCommand command);
+    }
+
     public interface IPhysicsDiagnostics
     {
         PhysicsProfile Profile { get; set; }
@@ -45,6 +50,37 @@ namespace BAS.Application
 
     public sealed class SimulationEngine : ISimulationControl, IDisposable
     {
+        public string SelectedId { get; private set; }
+        public VirtualCommand Command { get; private set; }
+        public int InputGeneration { get; private set; }
+        public string Blocked => disposed || SelectedId == null || !(physics is IVirtualPhysics) ? "Управление недоступно" :
+            Session.Profile != PhysicsProfile.Manual ? "Диагностический профиль" :
+            State != Running ? "Ввод доступен только во время выполнения" : "";
+
+        public void ClearInput()
+        {
+            Command = default;
+            InputGeneration++;
+        }
+
+        public CommandResult Select(string id)
+        {
+            if (disposed || ticking || Session == null || string.IsNullOrEmpty(id) || !Session.Drones.Any(d => d.Id == id))
+                return Reject("Аппарат недоступен.");
+            ClearInput();
+            SelectedId = id;
+            Record("Selection", "Выбран аппарат " + id);
+            return new CommandResult(true, "");
+        }
+
+        public CommandResult Submit(VirtualCommand value)
+        {
+            if (ticking || Blocked != "" || !value.Valid || value.Run != Session.RunId || value.Id != SelectedId)
+                return Reject("Команда заблокирована или устарела.");
+            Command = value;
+            return new CommandResult(true, "");
+        }
+
         public const int FrameBudget = 64;
         public static readonly IReadOnlyList<double> Speeds = Array.AsReadOnly(new[] { .25, .5, 1, 2, 4 });
         readonly ScenarioValidator validator;
@@ -60,6 +96,8 @@ namespace BAS.Application
         public bool CanRestart => !disposed && (State == Ready || State == Stopped || Active);
         public SimulationEventLog Log { get; } = new SimulationEventLog();
         public event Action<SimulationState> StateChanged;
+        public event Action SampleInput;
+        public void PollInput() => SampleInput?.Invoke();
         public event Action<SimulationSession> BeforeStep;
         public event Action<SimulationSession> AfterStep;
 
@@ -85,6 +123,7 @@ namespace BAS.Application
 
         CommandResult Transition(SimulationState state, DroneStatus status, string kind, string message)
         {
+            ClearInput();
             Session.State = state;
             foreach (var drone in Session.Drones) drone.Status = status;
             Record(kind, message, state == Faulted ? EventLevel.Error : EventLevel.Info);
@@ -129,6 +168,7 @@ namespace BAS.Application
                 if (Active) Finish(StopReason.Restart);
                 Release();
                 Session = next;
+                SelectedId = next.Drones.FirstOrDefault()?.Id;
                 clock.Reset();
                 behind = false;
                 Record("Scenario", "Получен сценарий «" + next.Name + "».");
@@ -156,6 +196,7 @@ namespace BAS.Application
 
         public static string ProfileName(PhysicsProfile profile) => profile switch
         {
+            PhysicsProfile.Manual => "Ручное управление (учебное)",
             PhysicsProfile.FreeFall => "Свободное падение",
             PhysicsProfile.Symmetric => "Симметричное воздействие",
             PhysicsProfile.Asymmetric => "Несимметричное воздействие",
@@ -167,6 +208,8 @@ namespace BAS.Application
             if (disposed || ticking || (State != Ready && State != Paused) ||
                 !(physics is IPhysicsDiagnostics diagnostics) || !Enum.IsDefined(typeof(PhysicsProfile), profile))
                 return Reject("Выбор профиля доступен до пуска и на паузе.");
+            if (profile == PhysicsProfile.Manual && !(physics is IVirtualPhysics)) return Reject("Модуль не поддерживает управление.");
+            ClearInput();
             diagnostics.Profile = profile;
             Session.Profile = profile;
             Record("Profile", ProfileName(profile));
@@ -217,6 +260,8 @@ namespace BAS.Application
             {
                 BeforeStep?.Invoke(Session);
                 if (disposed) return Reject();
+                if (physics is IVirtualPhysics adapter)
+                    adapter.SetCommand(manual || Blocked != "" ? default : Command);
                 physics.Step(clock.Interval);
                 clock.Commit(manual);
                 Session.Steps = clock.Steps;
@@ -277,10 +322,12 @@ namespace BAS.Application
         public void Dispose()
         {
             if (disposed) return;
+            ClearInput();
             disposed = true;
             if (Active) Finish(StopReason.Disposed);
             try { Release(); }
             catch (Exception ex) { Fail(ex); }
+            SampleInput = null;
             StateChanged = null;
             BeforeStep = null;
             AfterStep = null;

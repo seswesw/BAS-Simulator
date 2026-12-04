@@ -10,7 +10,7 @@ namespace BAS.Domain
     public enum StopReason { None, User, TimeLimitReached, Restart, Fault, Disposed }
     public enum EventLevel { Info, Warning, Error }
     public enum DroneStatus { Initialized, Active, Paused, Stopped, Faulted }
-    public enum PhysicsProfile { FreeFall, Symmetric, Asymmetric }
+    public enum PhysicsProfile { FreeFall, Symmetric, Asymmetric, Manual }
 
     public sealed class DroneRuntimeState
     {

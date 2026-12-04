@@ -7,10 +7,10 @@ using UnityEngine.SceneManagement;
 
 namespace BAS.Infrastructure
 {
-    public sealed class UnityPhysicsEngine : IPhysicsEngine, IPhysicsDiagnostics
+    public sealed class UnityPhysicsEngine : IPhysicsEngine, IPhysicsDiagnostics, IVirtualPhysics
     {
         public const string ScenePrefix = "BAS_Physics_";
-        const float Height = .2f;
+        public const float Height = .2f;
         readonly List<Body> bodies = new List<Body>();
         readonly List<string> contacts = new List<string>();
         readonly int thread = Environment.CurrentManagedThreadId;
@@ -35,7 +35,7 @@ namespace BAS.Infrastructure
         static Coordinates Data(Vector3 p) => new Coordinates { x = p.x, y = p.y, z = p.z };
         static bool Finite(Vector3 v) => float.IsFinite(v.x) && float.IsFinite(v.y) && float.IsFinite(v.z);
 
-        static float Width(string model)
+        public static float Width(string model)
         {
             if (model == Catalog.Models[0]) return .6f;
             if (model == Catalog.Models[1]) return .8f;
@@ -147,8 +147,20 @@ namespace BAS.Infrastructure
                 throw new InvalidOperationException("Локальная физическая сцена недоступна.");
         }
 
+        VirtualCommand command;
+        void IVirtualPhysics.SetCommand(VirtualCommand value) => command = value;
+
         void Apply(Body body)
         {
+            if (Profile == PhysicsProfile.Manual)
+            {
+                if (command.Id == body.State.Id && !command.Neutral)
+                {
+                    body.Rigid.AddForce(new Vector3(command.X * 6, command.Y * 16, command.Z * 6), ForceMode.Acceleration);
+                    body.Rigid.AddTorque(Vector3.up * (command.Turn * 4), ForceMode.Acceleration);
+                }
+                return;
+            }
             if (Profile == PhysicsProfile.FreeFall) return;
             var rigid = body.Rigid;
             float offset = body.Shape.size.x * .35f;

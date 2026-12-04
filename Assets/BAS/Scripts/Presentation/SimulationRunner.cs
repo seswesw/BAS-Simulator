@@ -17,10 +17,22 @@ namespace BAS.Presentation
                 scenario => isActiveAndEnabled ? UnityPhysicsEngine.Validate(scenario) : "Компонент симуляции выключен.");
         }
 
+        void OnApplicationPause(bool paused) { if (paused) OnApplicationFocus(false); }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (focused || Engine == null) return;
+            Engine.ClearInput();
+            if (Engine.State == SimulationState.Running) Engine.Pause();
+        }
+
         void Update()
         {
             if (Engine?.State == SimulationState.Running)
+            {
+                Engine.PollInput();
                 Engine.Advance(Time.unscaledDeltaTime);
+            }
         }
 
         public void Shutdown()

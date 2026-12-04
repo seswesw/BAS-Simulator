@@ -107,6 +107,7 @@ namespace BAS.Presentation
         public void Dispose()
         {
             refresh.Pause();
+            diagnostics.Dispose();
             engine.StateChanged -= StateChanged;
         }
     }
