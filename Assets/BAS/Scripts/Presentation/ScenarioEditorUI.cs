@@ -24,7 +24,7 @@ namespace BAS.Presentation
         ScenarioManager manager;
         ScenarioStorage storage;
         Scenario S => manager.Current;
-        VisualElement root, page, nav, form, status, modal;
+        VisualElement root, page, nav, form, status, modal, physicsInfo;
         int section;
         string message="";
         List<ValidationIssue> issues;
@@ -48,7 +48,10 @@ namespace BAS.Presentation
             prepareButton = Button(bar,"Подготовить сценарий",()=>Validate(true));
             prepareButton.AddToClassList("primary");
             var columns=Box(page,"columns"); nav=Box(columns,"nav");
-            form=Scroll(columns,"form"); status=Scroll(columns,"inspector");
+            form=Scroll(columns,"form");
+            var inspector = Scroll(columns,"inspector");
+            status = Box(inspector, "");
+            physicsInfo = Box(inspector, "");
             root.RegisterCallback<GeometryChangedEvent>(Resize);
             runner.Engine.StateChanged += OnSimulationChange;
             section=0;
@@ -120,6 +123,7 @@ namespace BAS.Presentation
         {
             panel?.Dispose();
             panel = null;
+            physicsInfo.Clear();
             nav.Clear(); form.Clear();
             for(int i=0;i<sections.Length;i++)
             {
@@ -142,7 +146,7 @@ namespace BAS.Presentation
                 case 5: Algorithms(); break;
                 case 6: Criteria(); break;
                 case SimulationSection:
-                    panel = new SimulationPanel(form, runner.Engine, () => Navigate(0));
+                    panel = new SimulationPanel(form, physicsInfo, runner.Engine, () => Navigate(0));
                     break;
             }
             Status();

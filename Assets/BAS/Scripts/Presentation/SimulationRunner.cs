@@ -13,7 +13,8 @@ namespace BAS.Presentation
         public void Initialize(ScenarioValidator validator)
         {
             Shutdown();
-            Engine = new SimulationEngine(validator, () => new NullPhysicsEngine());
+            Engine = new SimulationEngine(validator, () => new UnityPhysicsEngine(),
+                scenario => isActiveAndEnabled ? UnityPhysicsEngine.Validate(scenario) : "Компонент симуляции выключен.");
         }
 
         void Update()
@@ -28,6 +29,8 @@ namespace BAS.Presentation
             Engine = null;
         }
 
+        // Keep A1's command target valid when only the runner is toggled.
+        void OnDisable() => Engine?.Deactivate();
         void OnDestroy() => Shutdown();
     }
 }

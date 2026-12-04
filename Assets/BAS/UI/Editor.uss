@@ -16,6 +16,17 @@
 .workspace .unity-base-field { margin-bottom: 9px; flex-direction: column; align-items: stretch; }
 .workspace .unity-base-field__label { color: #91A4B5; margin-bottom: 3px; }
 .workspace .unity-base-field__input { min-height: 28px; }
+.workspace .unity-base-text-field__input, .workspace .unity-base-popup-field__input,
+.workspace .unity-popup-field__input, .workspace .unity-text-field__input {
+    background-color: #11171D;
+    color: #E8EFF5;
+    border-color: #40515D;
+    border-radius: 4px;
+    padding-left: 8px;
+}
+.workspace .unity-base-popup-field__arrow, .workspace .unity-popup-field__arrow {
+    -unity-background-image-tint-color: #50D8C5;
+}
 .card { margin-top: 8px; margin-bottom: 8px; padding: 12px; border-left-width: 2px; border-left-color: #40515D; }
 .actions { flex-wrap: wrap; }
 .dialog { position: absolute; left: 12%; right: 12%; top: 15%; max-height: 72%; background-color: #23323D; padding: 22px; border-width: 1px; border-color: #50D8C5; }
@@ -23,3 +34,7 @@
 .compact .nav { width: 100%; max-width: none; flex-direction: row; flex-wrap: wrap; }
 .compact .inspector { width: 34%; }
 .compact .form, .compact .inspector { height: 68%; }
+.arena { height: 128px; background-color: #11171D; margin-top: 5px; margin-bottom: 6px; overflow: hidden; }
+.axis { position: absolute; background-color: #354653; }
+.marker { position: absolute; width: 10px; height: 10px; margin-left: -5px; margin-top: -5px; border-radius: 5px; background-color: #50D8C5; }
+.physical-values { white-space: normal; color: #E8EFF5; margin-bottom: 8px; }

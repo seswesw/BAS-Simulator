@@ -7,6 +7,7 @@ namespace BAS.Application
         {
             var s=new Scenario { name="Тестовая миссия", description="Проверка четырёх контрольных точек на учебном полигоне." };
             var drone=new DroneConfig();
+            drone.start.y = 5;
             drone.algorithm.file=file;
             foreach (SensorType type in new[]{SensorType.GPS,SensorType.IMU})
                 drone.sensors.Add(new SensorConfig { name=type.ToString(), type=type });

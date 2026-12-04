@@ -11,7 +11,8 @@ namespace BAS.Presentation
     public sealed class SimulationPanel : IDisposable
     {
         readonly SimulationEngine engine;
-        readonly Label summary, timer, drones, log, error;
+        readonly Label summary, timer, log, error;
+        readonly PhysicsDiagnosticView diagnostics;
         readonly DropdownField speed;
         readonly Dictionary<Button, Func<bool>> availability = new Dictionary<Button, Func<bool>>();
         readonly IVisualElementScheduledItem refresh;
@@ -24,7 +25,7 @@ namespace BAS.Presentation
             Paused => "Пауза", Stopped => "Остановлено", Faulted => "Ошибка ядра", _ => state.ToString()
         };
 
-        public SimulationPanel(VisualElement host, SimulationEngine engine, Action back)
+        public SimulationPanel(VisualElement host, VisualElement inspector, SimulationEngine engine, Action back)
         {
             this.engine = engine;
             Label Line(string style = "note")
@@ -36,7 +37,6 @@ namespace BAS.Presentation
             }
             summary = Line("heading");
             timer = Line();
-            Line().text = "Физика — заглушка. Координаты постоянны. Исполнение алгоритмов отключено.";
             var actions = new VisualElement();
             actions.AddToClassList("actions");
             host.Add(actions);
@@ -57,7 +57,7 @@ namespace BAS.Presentation
             host.Add(speed);
             speed.RegisterValueChangedCallback(e => Report(engine.SetSpeed(SimulationEngine.Speeds[speed.index])));
             error = Line("error");
-            drones = Line();
+            diagnostics = new PhysicsDiagnosticView(host, inspector, engine, Report);
             host.Add(new Button(back) { text = "Вернуться в редактор" });
             Line("heading").text = "Журнал событий";
             log = Line();
@@ -77,6 +77,7 @@ namespace BAS.Presentation
         void Refresh()
         {
             var session = engine.Session;
+            diagnostics.Refresh(session);
             if (session != null)
                 timer.text = $"Время {session.Seconds:F2} с   ·   Шаги {session.Steps}   ·   Скорость {session.Speed}×";
             if (revision == engine.Log.Revision) return;
@@ -88,12 +89,12 @@ namespace BAS.Presentation
             {
                 summary.text += $"   ·   {session.Name}\nЗапуск {session.RunId:N}";
                 if (session.Reason == StopReason.TimeLimitReached) summary.text += "\nДостигнут лимит времени";
+                if (session.Reason == StopReason.User) summary.text += "\nОстановлено пользователем";
+                if (session.Reason == StopReason.Disposed) summary.text += "\nФизическая сцена освобождена";
                 if (shown != session)
                 {
                     shown = session;
                     error.text = "";
-                    drones.text = $"Аппаратов: {session.Drones.Count}\n" + string.Join("\n", session.Drones.Select(d =>
-                        $"{d.Name}   ·   X {d.Position.x}   Y {d.Position.y}   Z {d.Position.z} м"));
                 }
                 if (session.Error != null) error.text = session.Error;
                 speed.SetValueWithoutNotify($"{session.Speed}×");

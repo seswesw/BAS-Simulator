@@ -37,12 +37,19 @@ namespace BAS.Application
         void Reset();
     }
 
+    public interface IPhysicsDiagnostics
+    {
+        PhysicsProfile Profile { get; set; }
+        IReadOnlyList<string> ContactBeginnings { get; }
+    }
+
     public sealed class SimulationEngine : ISimulationControl, IDisposable
     {
         public const int FrameBudget = 64;
         public static readonly IReadOnlyList<double> Speeds = Array.AsReadOnly(new[] { .25, .5, 1, 2, 4 });
         readonly ScenarioValidator validator;
         readonly Func<IPhysicsEngine> createPhysics;
+        readonly Func<Scenario, string> validatePlacement;
         readonly SimulationClock clock = new SimulationClock();
         IPhysicsEngine physics;
         bool disposed, behind, ticking;
@@ -56,8 +63,10 @@ namespace BAS.Application
         public event Action<SimulationSession> BeforeStep;
         public event Action<SimulationSession> AfterStep;
 
-        public SimulationEngine(ScenarioValidator validator, Func<IPhysicsEngine> createPhysics)
+        public SimulationEngine(ScenarioValidator validator, Func<IPhysicsEngine> createPhysics,
+            Func<Scenario, string> validatePlacement = null)
         {
+            this.validatePlacement = validatePlacement;
             this.validator = validator ?? throw new ArgumentNullException(nameof(validator));
             this.createPhysics = createPhysics ?? throw new ArgumentNullException(nameof(createPhysics));
         }
@@ -113,7 +122,10 @@ namespace BAS.Application
                 if (operation != "Prepare") scenario = Session.Snapshot();
                 var error = validator.Check(scenario).Find(i => i.severity == Severity.Error);
                 if (error != null) return Reject(error.field + " — " + error.message);
+                var placementError = validatePlacement?.Invoke(scenario);
+                if (placementError != null) return Reject(placementError);
                 var next = new SimulationSession(scenario, speed);
+                if (operation != "Prepare") next.Profile = Session.Profile;
                 if (Active) Finish(StopReason.Restart);
                 Release();
                 Session = next;
@@ -123,12 +135,42 @@ namespace BAS.Application
                 Record("Session", "Создана сессия " + next.RunId.ToString("N"));
                 physics = createPhysics() ?? throw new InvalidOperationException("Физический модуль недоступен.");
                 physics.Initialize(next.Snapshot(), next.Drones);
+                if (physics is IPhysicsDiagnostics diagnostics)
+                {
+                    diagnostics.Profile = next.Profile;
+                    next.PhysicsReady = true;
+                    Record("Physics", "Unity Physics готов. Профиль — " + ProfileName(next.Profile));
+                }
                 Record("Drones", "Инициализировано БАС: " + next.Drones.Count);
                 var ready = Transition(Ready, DroneStatus.Initialized, operation,
                     operation == "Reset" ? "Сброс выполнен." : operation == "Restart" ? "Перезапуск." : "Сценарий готов.");
                 return operation == "Restart" ? Start() : ready;
             }
-            catch (Exception ex) { return Fail(ex); }
+            catch (Exception ex)
+            {
+                try { Release(); }
+                catch (Exception cleanup) { Record("Cleanup", cleanup.Message, EventLevel.Error); }
+                return Fail(ex);
+            }
+        }
+
+        public static string ProfileName(PhysicsProfile profile) => profile switch
+        {
+            PhysicsProfile.FreeFall => "Свободное падение",
+            PhysicsProfile.Symmetric => "Симметричное воздействие",
+            PhysicsProfile.Asymmetric => "Несимметричное воздействие",
+            _ => throw new ArgumentOutOfRangeException(nameof(profile))
+        };
+
+        public CommandResult SetProfile(PhysicsProfile profile)
+        {
+            if (disposed || ticking || (State != Ready && State != Paused) ||
+                !(physics is IPhysicsDiagnostics diagnostics) || !Enum.IsDefined(typeof(PhysicsProfile), profile))
+                return Reject("Выбор профиля доступен до пуска и на паузе.");
+            diagnostics.Profile = profile;
+            Session.Profile = profile;
+            Record("Profile", ProfileName(profile));
+            return new CommandResult(true, "");
         }
 
         public CommandResult Reset() => CanReset && !ticking ? Initialize(null, "Reset", Session.Speed) : Reject();
@@ -179,6 +221,11 @@ namespace BAS.Application
                 clock.Commit(manual);
                 Session.Steps = clock.Steps;
                 Session.Seconds = clock.Seconds;
+                if (physics is IPhysicsDiagnostics diagnostics)
+                {
+                    var contacts = diagnostics.ContactBeginnings;
+                    for (int i = 0; i < contacts.Count; i++) Record("Contact", contacts[i]);
+                }
                 AfterStep?.Invoke(Session);
                 if (!disposed && Session.Seconds >= Session.Duration) return Finish(StopReason.TimeLimitReached);
                 return new CommandResult(true, "");
@@ -208,7 +255,23 @@ namespace BAS.Application
             physics = null;
             if (previous == null) return;
             try { previous.Reset(); }
-            finally { previous.Dispose(); }
+            finally
+            {
+                if (Session != null) Session.PhysicsReady = false;
+                previous.Dispose();
+                Record("Release", "Физические ресурсы сессии освобождены.");
+            }
+        }
+
+        internal void Deactivate()
+        {
+            if (disposed || physics == null) return;
+            try
+            {
+                Release();
+                if (Active || State == Ready) Finish(StopReason.Disposed);
+            }
+            catch (Exception ex) { Fail(ex); }
         }
 
         public void Dispose()

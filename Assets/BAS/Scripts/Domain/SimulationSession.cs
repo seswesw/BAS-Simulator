@@ -10,6 +10,7 @@ namespace BAS.Domain
     public enum StopReason { None, User, TimeLimitReached, Restart, Fault, Disposed }
     public enum EventLevel { Info, Warning, Error }
     public enum DroneStatus { Initialized, Active, Paused, Stopped, Faulted }
+    public enum PhysicsProfile { FreeFall, Symmetric, Asymmetric }
 
     public sealed class DroneRuntimeState
     {
@@ -22,6 +23,8 @@ namespace BAS.Domain
         public Coordinates LinearVelocity { get; internal set; }
         public Coordinates AngularVelocity { get; internal set; }
         public DroneStatus Status { get; internal set; }
+        public int Contacts { get; internal set; }
+        public bool OnGround { get; internal set; }
 
         internal DroneRuntimeState(DroneConfig drone)
         {
@@ -49,6 +52,9 @@ namespace BAS.Domain
         public double Seconds { get; internal set; }
         public double Speed { get; internal set; }
         public double Duration { get; }
+        public Coordinates Arena { get; }
+        public PhysicsProfile Profile { get; internal set; }
+        public bool PhysicsReady { get; internal set; }
         public IReadOnlyList<DroneRuntimeState> Drones { get; }
 
         public Scenario Snapshot()
@@ -64,6 +70,7 @@ namespace BAS.Domain
             configuration = stream.ToArray();
             ScenarioId = scenario.id;
             Name = scenario.name;
+            Arena = scenario.environment.size;
             Speed = speed;
             Duration = double.Parse(scenario.criteria.duration.ToString("R", System.Globalization.CultureInfo.InvariantCulture),
                 System.Globalization.CultureInfo.InvariantCulture);
