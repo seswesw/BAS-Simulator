@@ -12,7 +12,7 @@ namespace BAS.Infrastructure
     {
         public readonly string Root;
         readonly string demoDirectory;
-        public static readonly HashSet<string> Extensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".py" };
+        public static readonly HashSet<string> Extensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".py", ".bas" };
         public const string DemoFile = "demo/example.py";
         public ScenarioStorage(string root, string demoDirectory)
         { Root=Path.GetFullPath(root); this.demoDirectory=demoDirectory; }
@@ -58,6 +58,45 @@ namespace BAS.Infrastructure
             catch (IOException) { return false; }
             catch (UnauthorizedAccessException) { return false; }
         }
+        static readonly System.Text.UTF8Encoding Strict = new System.Text.UTF8Encoding(false,true);
+        static string ReadText(string path)
+        {
+            using var input = File.OpenRead(path);
+            if (input.Length > BasParser.MaxBytes) throw new InvalidDataException("Предел исходника 32 КиБ");
+            var bytes = new byte[(int)input.Length];
+            int offset = 0;
+            while (offset < bytes.Length)
+            {
+                int count = input.Read(bytes,offset,bytes.Length-offset);
+                if (count == 0) throw new InvalidDataException("Файл изменён");
+                offset += count;
+            }
+            return Strict.GetString(bytes).TrimStart('\uFEFF');
+        }
+
+        public string Example(bool counter = false) =>
+            ReadText(Path.Combine(demoDirectory,counter ? "counter.bas" : "diagnostics.bas"));
+
+        public string Source(string id, string name)
+        {
+            if (!Available(id,name)) throw new InvalidDataException("Нет разрешённого исходника");
+            return ReadText(name == DemoFile ? Path.Combine(demoDirectory,"example.py") : Path.Combine(DirectoryFor(id),name));
+        }
+
+        public string SaveScript(string id, string text)
+        {
+            if (text == null || text.Length > BasParser.MaxBytes || Strict.GetByteCount(text) > BasParser.MaxBytes)
+                throw new InvalidDataException("Предел исходника 32 КиБ");
+            var directory = DirectoryFor(id);
+            Directory.CreateDirectory(directory);
+            var name = Guid.NewGuid().ToString("N") + ".bas";
+            using var stream = new FileStream(Path.Combine(directory,name),FileMode.CreateNew,FileAccess.Write,FileShare.None);
+            var bytes = Strict.GetBytes(text);
+            stream.Write(bytes,0,bytes.Length);
+            stream.Flush(true);
+            return name;
+        }
+
         public IEnumerable<string> SavedIds()
         {
             if (!Directory.Exists(Root)) return Array.Empty<string>();

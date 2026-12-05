@@ -68,6 +68,7 @@ namespace BAS.Application
             if (disposed || ticking || Session == null || string.IsNullOrEmpty(id) || !Session.Drones.Any(d => d.Id == id))
                 return Reject("Аппарат недоступен.");
             ClearInput();
+            if (SelectedId != id) Algorithm.Bind(Session, id, Readings);
             SelectedId = id;
             Record("Selection", "Выбран аппарат " + id);
             return new CommandResult(true, "");
@@ -89,6 +90,11 @@ namespace BAS.Application
         readonly SimulationClock clock = new SimulationClock();
         IPhysicsEngine physics;
         SensorSystem sensors;
+        public AlgorithmRuntime Algorithm { get; } = new AlgorithmRuntime();
+        public bool CanProgram => !disposed && !ticking && SelectedId != null && (State == Ready || Active);
+        public bool PrepareProgram(string source) => CanProgram && Algorithm.State != ProgramState.Running && Algorithm.Prepare(source);
+        public bool StartProgram() => CanProgram && Algorithm.Start(Session.Steps);
+        public void StopProgram() => Algorithm.Stop();
         public IReadOnlyList<SensorReading> Readings => sensors?.Readings ?? Array.Empty<SensorReading>();
         bool disposed, behind, ticking;
         public SimulationSession Session { get; private set; }
@@ -126,7 +132,11 @@ namespace BAS.Application
         CommandResult Transition(SimulationState state, DroneStatus status, string kind, string message)
         {
             ClearInput();
-            if (state == Faulted || state == Stopped) sensors?.Close();
+            if (state == Faulted || state == Stopped)
+            {
+                Algorithm.Stop();
+                sensors?.Close();
+            }
             Session.State = state;
             foreach (var drone in Session.Drones) drone.Status = status;
             Record(kind, message, state == Faulted ? EventLevel.Error : EventLevel.Info);
@@ -173,6 +183,7 @@ namespace BAS.Application
                 Session = next;
                 sensors = new SensorSystem(next, clock.Interval, message => Record("Sensor", message, EventLevel.Warning));
                 SelectedId = next.Drones.FirstOrDefault()?.Id;
+                Algorithm.Bind(next, SelectedId, Readings);
                 clock.Reset();
                 behind = false;
                 Record("Scenario", "Получен сценарий «" + next.Name + "».");
@@ -255,7 +266,12 @@ namespace BAS.Application
             return new CommandResult(true, message);
         }
 
-        public CommandResult Step() => !disposed && !ticking && State == Paused ? Tick(true) : Reject();
+        public CommandResult Step()
+        {
+            if (disposed || ticking || State != Paused) return Reject();
+            Algorithm.BeginFrame();
+            return Tick(true);
+        }
 
         CommandResult Tick(bool manual)
         {
@@ -276,6 +292,7 @@ namespace BAS.Application
                     for (int i = 0; i < contacts.Count; i++) Record("Contact", contacts[i]);
                 }
                 sensors.Publish(Session);
+                Algorithm.Publish(Session.RunId, Session.Steps, Session.Seconds);
                 AfterStep?.Invoke(Session);
                 if (!disposed && Session.Seconds >= Session.Duration) return Finish(StopReason.TimeLimitReached);
                 return new CommandResult(true, "");
@@ -287,6 +304,7 @@ namespace BAS.Application
         public CommandResult Advance(double elapsed)
         {
             if (disposed || ticking || State != Running) return Reject();
+            Algorithm.BeginFrame();
             if (!clock.Accumulate(elapsed * Session.Speed)) return Reject("Некорректный интервал времени.");
             for (int i = 0; i < FrameBudget && clock.Due; i++)
             {
@@ -301,6 +319,7 @@ namespace BAS.Application
 
         void Release()
         {
+            Algorithm.Stop();
             sensors?.Close();
             var previous = physics;
             physics = null;

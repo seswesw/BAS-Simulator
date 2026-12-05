@@ -31,7 +31,7 @@ namespace BAS.Presentation
             profile = new DropdownField("Режим испытания", profiles, 0) { name = "profile" };
             host.Add(profile);
             profile.RegisterValueChangedCallback(e => report(engine.SetProfile((PhysicsProfile)profile.index)));
-            var note = new Label("Выбор до пуска и на паузе. Автопилот и исполнение алгоритмов отключены.");
+            var note = new Label("Выбор до пуска и на паузе. BAS Script не влияет на физику.");
             note.AddToClassList("note");
             host.Add(note);
             target = new DropdownField("Аппарат") { name = "body" };

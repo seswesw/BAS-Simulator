@@ -13,6 +13,7 @@ namespace BAS.Presentation
         readonly SimulationEngine engine;
         readonly Label summary, timer, log, error;
         readonly PhysicsDiagnosticView diagnostics;
+        readonly AlgorithmPanel algorithms;
         readonly DropdownField speed;
         readonly Dictionary<Button, Func<bool>> availability = new Dictionary<Button, Func<bool>>();
         readonly IVisualElementScheduledItem refresh;
@@ -25,7 +26,8 @@ namespace BAS.Presentation
             Paused => "Пауза", Stopped => "Остановлено", Faulted => "Ошибка ядра", _ => state.ToString()
         };
 
-        public SimulationPanel(VisualElement host, VisualElement inspector, SimulationEngine engine, Action back)
+        public SimulationPanel(VisualElement host, VisualElement inspector, SimulationEngine engine, Action back,
+            Func<string,string,string> source = null)
         {
             this.engine = engine;
             Label Line(string style = "note")
@@ -57,6 +59,7 @@ namespace BAS.Presentation
             host.Add(speed);
             speed.RegisterValueChangedCallback(e => Report(engine.SetSpeed(SimulationEngine.Speeds[speed.index])));
             error = Line("error");
+            algorithms = new AlgorithmPanel(host,engine,source);
             diagnostics = new PhysicsDiagnosticView(host, inspector, engine, Report);
             host.Add(new Button(back) { text = "Вернуться в редактор" });
             Line("heading").text = "Журнал событий";
@@ -78,6 +81,7 @@ namespace BAS.Presentation
         {
             var session = engine.Session;
             diagnostics.Refresh(session);
+            algorithms.Refresh();
             if (session != null)
                 timer.text = $"Время {session.Seconds:F2} с   ·   Шаги {session.Steps}   ·   Скорость {session.Speed}×";
             if (revision == engine.Log.Revision) return;

@@ -87,7 +87,17 @@ namespace BAS.Presentation
                 Text(card,"Язык",a.language,v=>a.language=v);
                 Label(card,"Подключённый файл: "+(string.IsNullOrEmpty(a.file)?"не выбран":a.file),"note");
                 var path=new TextField("Путь к локальному исходнику"); card.Add(path);
-                Button(card,"Подключить файл",()=>Edit(()=>a.file=storage.Import(S.id,path.value)));
+                Button(card,"Подключить файл",()=>{
+                    try
+                    {
+                        a.file = storage.Import(S.id,path.value);
+                        a.language = a.file.EndsWith(".bas") ? "BAS Script" : "Python";
+                        Changed();
+                        Render();
+                    }
+                    catch (Exception) { Message("Не удалось импортировать исходник. Проверьте путь и расширение .py или .bas."); }
+                });
+                Button(card,"Редактор BAS Script",()=>OpenScript(d));
             }
         }
         void Criteria()

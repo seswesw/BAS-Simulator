@@ -54,3 +54,10 @@
 .sensor-section { margin-top: 10px; margin-bottom: 10px; flex-shrink: 0; }
 .sensor-section .card { background-color: #11171D; border-left-color: #50D8C5; }
 .sensor-reading { color: #D9E6EE; white-space: normal; font-size: 15px; }
+
+.source-dialog { top: 7%; max-height: 86%; }
+.source-text { height: 215px; flex-shrink: 1; min-height: 90px; }
+.source-text .unity-text-field__input { -unity-text-align: upper-left; white-space: normal; font-size: 16px; }
+.program-status { white-space: normal; color: #D9E6EE; margin: 5px; }
+.program-output { height: 95px; flex-shrink: 0; background-color: #11171D; border-left-width: 2px; border-left-color: #50D8C5; }
+#program-panel { margin-bottom: 10px; flex-shrink: 0; }

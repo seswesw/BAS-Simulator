@@ -146,7 +146,7 @@ namespace BAS.Presentation
                 case 5: Algorithms(); break;
                 case 6: Criteria(); break;
                 case SimulationSection:
-                    panel = new SimulationPanel(form, physicsInfo, runner.Engine, () => Navigate(0));
+                    panel = new SimulationPanel(form, physicsInfo, runner.Engine, () => Navigate(0), storage.Source);
                     break;
             }
             Status();
